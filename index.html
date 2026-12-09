@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>NEW GENERATION SCHOOL — Выставка шедевров Третьяковской галереи</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -36,6 +37,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       line-height: 1.55;
       background-image:
         radial-gradient(circle at 10% 10%, rgba(197, 160, 89, 0.07) 0%, transparent 45%),
@@ -65,10 +67,12 @@
       cursor: pointer;
     }
 
-    .ngs-shield-icon {
-      width: 34px;
-      height: 38px;
+    .ngs-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
       flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     .brand-text {
@@ -455,12 +459,8 @@
 
   <header class="top-bar">
     <div class="top-bar-inner" id="headerHomeBtn" title="К списку всех картин">
-      <!-- Фирменный щит NGS -->
-      <svg class="ngs-shield-icon" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 4L92 18V54C92 81 73 99 50 108C27 99 8 81 8 54V18L50 4Z" fill="#B91C1C" stroke="#FFFFFF" stroke-width="5"/>
-        <path d="M26 42C34 38 43 39 50 44C57 39 66 38 74 42V66C66 62 57 63 50 68C43 63 34 62 26 66V42Z" fill="#FFFFFF"/>
-        <text x="50" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="20">NGS</text>
-      </svg>
+      <!-- Официальный логотип NGS -->
+      <img src="logo.png" alt="NEW GENERATION SCHOOL" class="ngs-logo-img">
       <div class="brand-text">
         <div class="brand-title">NEW GENERATION SCHOOL</div>
         <div class="brand-sub">Выставка шедевров Третьяковской галереи</div>
