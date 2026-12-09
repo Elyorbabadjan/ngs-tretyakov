@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEW GENERATION SCHOOL — Выставка шедевров Третьяковской галереи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --secondary: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+
+    .school-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      background: #0b1120;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--card-border);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .artwork-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .artwork-artist {
+      font-size: 16px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #f8fafc;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .catalog-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .catalog-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="school-badge">NEW GENERATION SCHOOL</div>
+      <h1>Планшетная выставка • Государственная Третьяковская галерея</h1>
+    </header>
+
+    <main id="app"></main>
+
+    <footer>
+      Интерактивный аудиовизуальный гид выставки NGS
+    </footer>
+  </div>
+
+  <script>
+    let allArtworks = [];
+
+    async function init() {
+      const res = await fetch('./data.json');
+      allArtworks = await res.json();
+
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get('id');
+
+      if (idParam) {
+        const item = allArtworks.find(a => String(a.id) === idParam || a.file === idParam);
+        if (item) {
+          renderArtwork(item);
+          return;
+        }
+      }
+      renderCatalog();
+    }
+
+    function renderArtwork(item) {
+      const prevId = item.id > 1 ? item.id - 1 : allArtworks.length;
+      const nextId = item.id < allArtworks.length ? item.id + 1 : 1;
+
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="card">
+          <div class="thumb-wrap" id="thumbContainer" style="display:none;">
+            <img id="artImg" alt="${item.title}" />
+          </div>
+          <div class="meta-top">
+            <span>Экспонат № ${item.id} из ${allArtworks.length}</span>
+            <span>${item.year}</span>
+          </div>
+          <h2 class="artwork-title">${item.title}</h2>
+          <div class="artwork-artist">${item.artist}</div>
+          <div class="description">${item.description}</div>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="${item.artwork_3d_url}" target="_blank" rel="noopener">
+              🔍 Рассмотреть картину и зал в 3D
+            </a>
+            <a class="btn btn-secondary" href="${item.museum_3d_url}" target="_blank" rel="noopener">
+              🏛 Виртуальный 3D-тур по Третьяковке
+            </a>
+          </div>
+
+          <div class="nav-bar">
+            <button class="nav-btn" onclick="goTo(${prevId})">← Предыдущая</button>
+            <button class="nav-btn" onclick="goCatalog()">Все 63 картины</button>
+            <button class="nav-btn" onclick="goTo(${nextId})">Следующая →</button>
+          </div>
+        </div>
+      `;
+
+      // Auto-load thumbnail if user generated thumbs/ folder
+      const img = document.getElementById('artImg');
+      img.onload = () => {
+        document.getElementById('thumbContainer').style.display = 'flex';
+      };
+      img.src = `./thumbs/${item.id}.jpg`;
+    }
+
+    function renderCatalog(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const filtered = allArtworks.filter(a =>
+        !q ||
+        a.title.toLowerCase().includes(q) ||
+        a.artist.toLowerCase().includes(q) ||
+        String(a.id) === q
+      );
+
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <input
+          class="search-box"
+          type="text"
+          placeholder="Поиск по названию, художнику или номеру..."
+          value="${filterText}"
+          oninput="renderCatalog(this.value)"
+        />
+        <div class="catalog-grid">
+          ${filtered.map(item => `
+            <a class="catalog-item" href="?id=${item.id}" onclick="event.preventDefault(); goTo(${item.id});">
+              <div class="catalog-num">${item.id}</div>
+              <div>
+                <div style="font-weight:600; font-size:15px;">${item.title}</div>
+                <div style="font-size:13px; color:#94a3b8;">${item.artist} • ${item.year}</div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function goTo(id) {
+      const url = new URL(window.location);
+      url.searchParams.set('id', id);
+      window.history.pushState({}, '', url);
+      const item = allArtworks.find(a => a.id === id);
+      if (item) renderArtwork(item);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goCatalog() {
+      const url = new URL(window.location);
+      url.searchParams.delete('id');
+      window.history.pushState({}, '', url);
+      renderCatalog();
+    }
+
+    window.addEventListener('popstate', init);
+    init();
+  </script>
+</body>
+</html>
