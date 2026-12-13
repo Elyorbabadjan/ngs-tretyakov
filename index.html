@@ -63,8 +63,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .ngs-logo-img {
@@ -75,8 +82,24 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
+    .header-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .gtg-logo-header {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: brightness(0) invert(1);
+    }
+
     .brand-text {
       text-align: left;
+      min-width: 0;
     }
 
     .brand-title {
@@ -95,11 +118,70 @@
       letter-spacing: 0.02em;
     }
 
+    @media (max-width: 520px) {
+      .top-bar {
+        padding: 10px 10px;
+      }
+      .top-bar-inner {
+        gap: 8px;
+        justify-content: space-between;
+      }
+      .header-brand {
+        gap: 8px;
+      }
+      .ngs-logo-img {
+        height: 34px;
+      }
+      .brand-title {
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+      }
+      .brand-sub {
+        font-size: 9.5px;
+        line-height: 1.2;
+      }
+      .header-divider {
+        height: 28px;
+      }
+      .gtg-logo-header {
+        height: 26px;
+      }
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px 16px 96px;
+      text-align: center;
+      background: rgba(251, 248, 241, 0.7);
+    }
+
+    .site-footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gtg-logo-footer {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.92;
+    }
+
+    .footer-caption {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
     .container {
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 18px 16px 96px;
+      padding: 18px 16px 32px;
       flex: 1;
     }
 
@@ -459,12 +541,17 @@
 
   <header class="top-bar">
     <div class="top-bar-inner" id="headerHomeBtn" title="К списку всех картин">
-      <!-- Официальный логотип NGS -->
-      <img src="logo.png" alt="NEW GENERATION SCHOOL" class="ngs-logo-img">
-      <div class="brand-text">
-        <div class="brand-title">NEW GENERATION SCHOOL</div>
-        <div class="brand-sub">Выставка шедевров Третьяковской галереи</div>
+      <div class="header-brand">
+        <!-- Официальный логотип NGS -->
+        <img src="logo.png" alt="NEW GENERATION SCHOOL" class="ngs-logo-img">
+        <div class="brand-text">
+          <div class="brand-title">NEW GENERATION SCHOOL</div>
+          <div class="brand-sub">Выставка шедевров Третьяковской галереи</div>
+        </div>
       </div>
+      <span class="header-divider" aria-hidden="true"></span>
+      <!-- Официальный логотип Государственной Третьяковской галереи -->
+      <img src="gtg-logo.svg" alt="Государственная Третьяковская галерея" class="gtg-logo-header">
     </div>
   </header>
 
@@ -528,6 +615,13 @@
       <div id="catalogGrid" class="catalog-grid"></div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <img src="gtg-logo.svg" alt="Государственная Третьяковская галерея" class="gtg-logo-footer">
+      <div class="footer-caption">По материалам собрания Государственной Третьяковской галереи • Проект NEW GENERATION SCHOOL</div>
+    </div>
+  </footer>
 
   <!-- Нижняя панель навигации -->
   <nav id="bottomNav" class="bottom-nav hidden">
